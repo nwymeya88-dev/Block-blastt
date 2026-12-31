@@ -9,6 +9,11 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o project.zip && gradle assembleDebug
+      - run: |
+          unzip -o project.zip
+          f=app/src/main/java/bb/solver/App.kt
+          sed -i 's/0\.45f/0.555f/g' $f
+          sed -i 's/?.toIntArray()$/?.toIntArray() ?: intArrayOf(49,717,1033,1701,46,1752,1034,2066)/' $f
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: BlastHelper, path: app/build/outputs/apk/debug/app-debug.apk }
