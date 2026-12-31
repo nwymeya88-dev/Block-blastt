@@ -18,8 +18,11 @@ jobs:
           sed -i 's/status\.text = "Thinking…"/hints.show(emptyList(), null); status.text = "Thinking…"/' $f
           sed -i 's/status\.text = "Waiting for new blocks"/hints.show(emptyList(), null); status.text = "Waiting for new blocks"/' $f
           sed -i 's/if (s == latest) show(/if (s == solved) show(/' $f
-          sed -i '/private fun read(/a\    if (width == 1080) { val m = Color.blue(px(540, 638)) > 100; a[1] = if (m) 647 else 717; a[3] = if (m) 1631 else 1701; a[5] = if (m) 1682 else 1752; a[7] = if (m) 1990 else 2066 }' $f
+          sed -i '/private fun read(/a\    if (width == 1080) { val m = Color.blue(px(40, 660)) > 100; a[1] = if (m) 647 else 717; a[3] = if (m) 1631 else 1701; a[5] = if (m) 1682 else 1752; a[7] = if (m) 1990 else 2066 }' $f
           sed -i '/if (stable < 2 || s == solved) return/a\    val old = solved; if (old != null \&\& s.tray.any { it != null } \&\& s.tray.indices.all { s.tray[it] == null || s.tray[it] == old.tray[it] }) return' $f
+          sed -i 's|val w = ((r - l) / pitch).roundToInt(); val h = ((b - t) / pitch).roundToInt()|val big = max(r - l, b - t); val p = if (big > pitch * 4.1f) big / 5f else pitch; val w = ((r - l) / p).roundToInt(); val h = ((b - t) / p).roundToInt()|' $f
+          sed -i 's/"\$info · tray size/"${if (a[1] == 647) "MATCH" else "SOLO"} · $info · tray size/' $f
+          sed -i '/Color\.blue(px(40, 660))/a\    if (a[1] != 647) return State(0L, listOf(null, null, null))' $f
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: BlastHelper, path: app/build/outputs/apk/debug/app-debug.apk }
